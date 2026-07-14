@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ForgedLabsDev — Digital Engineering Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  /* ── TOKENS ─────────────────────────────────────────── */
+  :root {
+    --bg:        #080a0f;
+    --bg2:       #0c0f17;
+    --bg3:       #111520;
+    --surface:   #141926;
+    --border:    #1e2535;
+    --blue:      #2d7df7;
+    --blue-dim:  #1a4fa0;
+    --blue-glow: rgba(45,125,247,0.18);
+    --blue-faint:rgba(45,125,247,0.06);
+    --white:     #f0f2f8;
+    --grey:      #8b93a8;
+    --grey-dim:  #444d63;
+    --mono:      'Space Mono', monospace;
+    --sans:      'Space Grotesk', sans-serif;
+  }
+
+  /* ── RESET ──────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+
+  /* ── GRID CANVAS (background) ───────────────────────── */
+  #grid-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.35;
+  }
+
+  /* ── NAV ────────────────────────────────────────────── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    height: 64px;
+    background: rgba(8,10,15,0.82);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav-logo-mark {
+    width: 28px; height: 28px;
+    background: var(--blue);
+    clip-path: polygon(20% 0%, 80% 0%, 100% 20%, 100% 80%, 80% 100%, 20% 100%, 0% 80%, 0% 20%);
+    flex-shrink: 0;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--grey);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--blue);
+    color: #fff;
+    padding: 8px 20px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s;
+  }
+  .nav-cta:hover {
+    background: #4a91ff;
+    box-shadow: 0 0 20px var(--blue-glow);
+  }
+
+  /* ── SECTIONS WRAPPER ───────────────────────────────── */
+  main { position: relative; z-index: 1; }
+  section { position: relative; }
+
+  /* ── HERO ───────────────────────────────────────────── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 120px 48px 80px;
+    overflow: hidden;
+  }
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px; height: 1px;
+    background: var(--blue);
+  }
+  .hero-h1 {
+    font-family: var(--sans);
+    font-size: clamp(52px, 7vw, 100px);
+    font-weight: 700;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    max-width: 900px;
+    margin-bottom: 32px;
+  }
+  .hero-h1 .accent { color: var(--blue); }
+  .hero-sub {
+    font-size: 18px;
+    color: var(--grey);
+    max-width: 500px;
+    line-height: 1.7;
+    margin-bottom: 52px;
+  }
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--blue);
+    color: #fff;
+    padding: 16px 36px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover {
+    background: #4a91ff;
+    box-shadow: 0 0 32px rgba(45,125,247,0.4);
+  }
+  .btn-ghost {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: transparent;
+    color: var(--grey);
+    padding: 15px 36px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+  .btn-ghost:hover {
+    border-color: var(--blue);
+    color: var(--white);
+  }
+  .hero-stats {
+    display: flex;
+    gap: 60px;
+    margin-top: 80px;
+    padding-top: 48px;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .stat-num {
+    font-family: var(--mono);
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-num span { color: var(--blue); }
+  .stat-label {
+    font-size: 12px;
+    color: var(--grey);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ── SECTION HEADER ─────────────────────────────────── */
+  .section-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 120px 48px;
+  }
+  .section-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-tag::after {
+    content: '';
+    display: block;
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 60px;
+  }
+  .section-title {
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .section-sub {
+    font-size: 17px;
+    color: var(--grey);
+    max-width: 520px;
+    line-height: 1.7;
+  }
+
+  /* ── SERVICES ───────────────────────────────────────── */
+  #services { background: var(--bg2); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2px;
+    margin-top: 64px;
+    border: 1px solid var(--border);
+  }
+  .service-card {
+    background: var(--surface);
+    padding: 44px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.25s;
+    border: 1px solid transparent;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--blue);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .service-card:hover { background: var(--bg3); border-color: var(--border); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon {
+    width: 44px; height: 44px;
+    margin-bottom: 28px;
+    color: var(--blue);
+  }
+  .service-icon svg { width: 100%; height: 100%; }
+  .service-name {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  .service-desc {
+    font-size: 14px;
+    color: var(--grey);
+    line-height: 1.7;
+  }
+  .service-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--grey-dim);
+    position: absolute;
+    top: 20px; right: 20px;
+    letter-spacing: 0.1em;
+  }
+
+  /* ── WORK ───────────────────────────────────────────── */
+  #work { background: var(--bg); }
+  .work-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 56px;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(520px, 1fr));
+    gap: 2px;
+  }
+  .project-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--surface);
+    cursor: pointer;
+    group: true;
+  }
+  .project-img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(30%) brightness(0.75);
+    transition: filter 0.4s ease, transform 0.5s ease;
+  }
+  .project-card:hover .project-img {
+    filter: grayscale(0%) brightness(0.9);
+    transform: scale(1.03);
+  }
+  .project-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(8,10,15,0.95) 0%, rgba(8,10,15,0.3) 60%, transparent 100%);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .project-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 10px;
+  }
+  .project-name {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .project-desc {
+    font-size: 13px;
+    color: var(--grey);
+    line-height: 1.6;
+    max-width: 420px;
+  }
+  .project-link {
+    position: absolute;
+    top: 24px; right: 24px;
+    width: 40px; height: 40px;
+    background: var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translate(8px, -8px);
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .project-card:hover .project-link {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  .project-link svg {
+    width: 16px; height: 16px;
+    stroke: #fff;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  /* placeholder project visuals */
+  .project-placeholder {
+    width: 100%;
+    aspect-ratio: 16/9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.5s ease;
+  }
+  .project-card:hover .project-placeholder { transform: scale(1.03); }
+  /* Dennis General Mechanic */
+  .pp-dennis {
+    background: linear-gradient(135deg, #090909 0%, #141008 50%, #0d0c07 100%);
+  }
+  .pp-dennis-inner { text-align: center; }
+  .pp-dennis-name {
+    color: #e8a020;
+    font-size: 42px;
+    font-weight: 700;
+    font-family: var(--mono);
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .pp-dennis-sub {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: #666;
+    text-transform: uppercase;
+    margin-top: 10px;
+  }
+  /* Dennis wrench icon */
+  .dennis-icon {
+    margin: 0 auto 14px;
+    color: #e8a020;
+    opacity: 0.6;
+  }
+  .dennis-icon svg { width: 32px; height: 32px; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* JAL Painting */
+  .pp-jal {
+    background: linear-gradient(135deg, #05090f 0%, #071424 50%, #040e1c 100%);
+  }
+  .pp-jal-inner { text-align: center; }
+  .pp-jal-name {
+    color: #2d7df7;
+    font-size: 52px;
+    font-weight: 700;
+    font-family: var(--mono);
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .pp-jal-sub {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: #666;
+    text-transform: uppercase;
+    margin-top: 10px;
+  }
+  /* Paint stroke accent */
+  .jal-stroke {
+    width: 48px;
+    height: 3px;
+    background: linear-gradient(to right, transparent, #2d7df7, transparent);
+    margin: 12px auto 0;
+    border-radius: 2px;
+  }
+  .pp-tagline { font-size: 11px; letter-spacing: 0.18em; color: #888; text-transform: uppercase; margin-top: 8px; }
+  /* scanning line effect on placeholder */
+  .scan-line {
+    position: absolute;
+    left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, transparent, rgba(45,125,247,0.5), transparent);
+    animation: scan 3s linear infinite;
+    pointer-events: none;
+  }
+  @keyframes scan { from { top: 0%; } to { top: 100%; } }
+  .corner-mark {
+    position: absolute;
+    width: 16px; height: 16px;
+    border-color: var(--blue-dim);
+    border-style: solid;
+    opacity: 0.5;
+  }
+  .corner-mark.tl { top: 12px; left: 12px; border-width: 1px 0 0 1px; }
+  .corner-mark.tr { top: 12px; right: 12px; border-width: 1px 1px 0 0; }
+  .corner-mark.bl { bottom: 12px; left: 12px; border-width: 0 0 1px 1px; }
+  .corner-mark.br { bottom: 12px; right: 12px; border-width: 0 1px 1px 0; }
+
+  /* ── PROCESS ────────────────────────────────────────── */
+  #process { background: var(--bg2); }
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 64px;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 28px; left: 10%; right: 10%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--blue-dim), var(--blue-dim), transparent);
+    z-index: 0;
+  }
+  .process-step {
+    padding: 0 28px;
+    position: relative;
+    z-index: 1;
+  }
+  .step-dot {
+    width: 56px; height: 56px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+    position: relative;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .process-step:hover .step-dot {
+    border-color: var(--blue);
+    box-shadow: 0 0 20px var(--blue-glow);
+  }
+  .step-dot-num {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--blue);
+  }
+  .step-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+  .step-desc {
+    font-size: 13px;
+    color: var(--grey);
+    line-height: 1.65;
+  }
+
+  /* ── ABOUT ──────────────────────────────────────────── */
+  #about { background: var(--bg); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+    margin-top: 64px;
+  }
+  .about-body {
+    font-size: 16px;
+    color: var(--grey);
+    line-height: 1.8;
+  }
+  .about-body p + p { margin-top: 20px; }
+  .about-body strong { color: var(--white); font-weight: 600; }
+  .about-right {}
+  .about-values {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .value-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 24px 28px;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    transition: border-color 0.25s;
+  }
+  .value-item:hover { border-color: var(--blue-dim); }
+  .value-icon {
+    color: var(--blue);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .value-icon svg { width: 18px; height: 18px; }
+  .value-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    letter-spacing: -0.01em;
+  }
+  .value-text {
+    font-size: 13px;
+    color: var(--grey);
+    line-height: 1.6;
+  }
+
+  /* ── CONTACT ────────────────────────────────────────── */
+  #contact {
+    background: var(--bg2);
+    position: relative;
+    overflow: hidden;
+  }
+  #contact::before {
+    content: '';
+    position: absolute;
+    bottom: -200px; right: -200px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(45,125,247,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .contact-info { }
+  .contact-detail {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 36px;
+    margin-bottom: 16px;
+  }
+  .contact-detail-icon {
+    width: 36px; height: 36px;
+    background: var(--blue-faint);
+    border: 1px solid var(--blue-dim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-detail-icon svg { width: 16px; height: 16px; stroke: var(--blue); fill: none; stroke-width: 2; }
+  .contact-detail-text {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--grey);
+    letter-spacing: 0.03em;
+  }
+  .contact-form-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 44px;
+  }
+  .form-row + .form-row { margin-top: 20px; }
+  .form-label {
+    display: block;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-bottom: 8px;
+  }
+  .form-input, .form-textarea {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--white);
+    font-family: var(--sans);
+    font-size: 14px;
+    padding: 14px 18px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .form-input:focus, .form-textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px var(--blue-faint);
+  }
+  .form-textarea { resize: vertical; min-height: 120px; }
+  .form-submit {
+    width: 100%;
+    margin-top: 28px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    padding: 18px;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s;
+  }
+  .form-submit:hover {
+    background: #4a91ff;
+    box-shadow: 0 0 28px rgba(45,125,247,0.35);
+  }
+
+  /* ── FOOTER ─────────────────────────────────────────── */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 40px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    position: relative;
+    z-index: 1;
+  }
+  .footer-logo {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--grey);
+  }
+  .footer-logo span { color: var(--blue); }
+  .footer-copy {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--grey-dim);
+    letter-spacing: 0.06em;
+  }
+  .footer-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+  .footer-links a {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--grey-dim);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--blue); }
+
+  /* ── SCROLL REVEAL ──────────────────────────────────── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ─────────────────────────────────────── */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    #hero { padding: 100px 24px 60px; }
+    .section-wrap { padding: 80px 24px; }
+    .hero-stats { gap: 36px; }
+    .about-grid { grid-template-columns: 1fr; gap: 48px; }
+    .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+    .process-steps {
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+    .process-steps::before { display: none; }
+    .work-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; text-align: center; }
+  }
+  @media (max-width: 540px) {
+    .process-steps { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Background grid canvas -->
+<canvas id="grid-canvas"></canvas>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-mark"></div>
+    FORGEDLABS<span style="color:var(--blue)">DEV</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Start a Project</a>
+</nav>
+
+<!-- ── MAIN ── -->
+<main>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-eyebrow">Digital Engineering Studio · Washington, DC</div>
+    <h1 class="hero-h1">We build websites<br />that <span class="accent">perform</span><br />by design.</h1>
+    <p class="hero-sub">ForgedLabsDev engineers high-performance digital experiences for brands that refuse to blend in. Precision craft. Futuristic edge.</p>
+    <div class="hero-actions">
+      <a href="#work" class="btn-primary">See Our Work</a>
+      <a href="#contact" class="btn-ghost">Start a Project</a>
+    </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">02<span>+</span></div>
+          <div class="stat-label">Sites Live & Deployed</div>
+        </div>
+        <div>
+          <div class="stat-num">100<span>%</span></div>
+          <div class="stat-label">Custom Build</div>
+        </div>
+        <div>
+          <div class="stat-num">DC<span>.</span></div>
+          <div class="stat-label">Based & Remote</div>
+        </div>
+      </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="section-wrap">
+      <div class="section-tag">What We Do</div>
+      <h2 class="section-title reveal">Engineered for<br />every layer of the stack.</h2>
+      <p class="section-sub reveal">From first concept to final deployment — we handle design, development, and the space in between.</p>
+      <div class="services-grid reveal">
+        <div class="service-card">
+          <span class="service-num">01</span>
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
+            </svg>
+          </div>
+          <div class="service-name">Web Design</div>
+          <div class="service-desc">Interfaces crafted with intention — every pixel aligned to your brand and your user's next move.</div>
+        </div>
+        <div class="service-card">
+          <span class="service-num">02</span>
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+            </svg>
+          </div>
+          <div class="service-name">Web Development</div>
+          <div class="service-desc">Clean, performant code built for speed, scale, and maintainability — not just the demo.</div>
+        </div>
+        <div class="service-card">
+          <span class="service-num">03</span>
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+            </svg>
+          </div>
+          <div class="service-name">Brand Identity</div>
+          <div class="service-desc">Visual systems that hold up — logos, color, type, and tone built for longevity and recognition.</div>
+        </div>
+        <div class="service-card">
+          <span class="service-num">04</span>
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>
+            </svg>
+          </div>
+          <div class="service-name">Digital Strategy</div>
+          <div class="service-desc">Decisions before design. We map out what your site needs to do and how to make it happen.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="section-wrap">
+      <div class="work-header">
+        <div>
+          <div class="section-tag">Selected Work</div>
+          <h2 class="section-title reveal">Built and live.</h2>
+        </div>
+        <p class="section-sub reveal" style="margin-bottom:0;">Two live sites, two different industries — same obsessive standard of craft.</p>
+      </div>
+      <div class="work-grid reveal">
+
+        <!-- Project 1: Dennis General Mechanic -->
+        <div class="project-card">
+          <div class="project-placeholder pp-dennis">
+            <div class="scan-line"></div>
+            <div class="corner-mark tl"></div>
+            <div class="corner-mark tr"></div>
+            <div class="corner-mark bl"></div>
+            <div class="corner-mark br"></div>
+            <div class="pp-dennis-inner">
+              <div class="dennis-icon">
+                <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              </div>
+              <div class="pp-dennis-name">DENNIS</div>
+              <div class="pp-dennis-sub">General Mechanic · Auto Care</div>
+            </div>
+          </div>
+          <div class="project-overlay">
+            <div class="project-tag">Automotive · Small Business</div>
+            <div class="project-name">Dennis General Mechanic</div>
+            <div class="project-desc">A clean, trust-forward web presence for an auto repair shop — built for local search visibility and easy customer contact.</div>
+          </div>
+          <a href="https://dennisgeneralmechanic.com/" target="_blank" class="project-link">
+            <svg viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+
+        <!-- Project 2: JAL Painting -->
+        <div class="project-card">
+          <div class="project-placeholder pp-jal">
+            <div class="scan-line" style="animation-delay:-1.5s"></div>
+            <div class="corner-mark tl"></div>
+            <div class="corner-mark tr"></div>
+            <div class="corner-mark bl"></div>
+            <div class="corner-mark br"></div>
+            <div class="pp-jal-inner">
+              <div class="pp-jal-name">J.A.L</div>
+              <div class="pp-jal-sub">Interior & Exterior Painting</div>
+              <div class="jal-stroke"></div>
+            </div>
+          </div>
+          <div class="project-overlay">
+            <div class="project-tag">Home Services · Contractor</div>
+            <div class="project-name">J.A.L Painting</div>
+            <div class="project-desc">Professional painting contractor site focused on showcasing quality finishes and converting local service inquiries into booked jobs.</div>
+          </div>
+          <a href="https://jalpainting.org/" target="_blank" class="project-link">
+            <svg viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="section-wrap">
+      <div class="section-tag">How We Work</div>
+      <h2 class="section-title reveal">No guesswork.<br />Just a clear path forward.</h2>
+      <div class="process-steps reveal">
+        <div class="process-step">
+          <div class="step-dot"><span class="step-dot-num">01</span></div>
+          <div class="step-title">Discovery</div>
+          <div class="step-desc">We learn your brand, your goals, and who you're building for before anything gets designed.</div>
+        </div>
+        <div class="process-step">
+          <div class="step-dot"><span class="step-dot-num">02</span></div>
+          <div class="step-title">Design</div>
+          <div class="step-desc">A working prototype — not a static mockup. You interact with it before we write a single line of final code.</div>
+        </div>
+        <div class="process-step">
+          <div class="step-dot"><span class="step-dot-num">03</span></div>
+          <div class="step-title">Build</div>
+          <div class="step-desc">Production-grade development. Clean code, fast load times, and real integrations — reservations, menus, forms.</div>
+        </div>
+        <div class="process-step">
+          <div class="step-dot"><span class="step-dot-num">04</span></div>
+          <div class="step-title">Launch</div>
+          <div class="step-desc">We handle deployment, cross-browser QA, and post-launch support so nothing slips through the cracks.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-wrap">
+      <div class="section-tag">About</div>
+      <h2 class="section-title reveal">ForgedLabsDev.</h2>
+      <div class="about-grid reveal">
+        <div class="about-body">
+          <p>We're a <strong>Washington, DC-based web design and development studio</strong> built for brands that want more than a template and a theme. ForgedLabsDev was founded on the belief that a great website isn't just a digital brochure — it's an engineered product.</p>
+          <p>We've built and shipped sites for <strong>auto repair shops, painting contractors, and restaurants</strong> across the DC area and beyond. Every project starts with a working demo before we finalize a single spec, so clients see and feel the vision before committing to it.</p>
+          <p>We keep our client list <strong>deliberately small</strong> so every engagement gets our full attention. If you're looking for an agency that disappears after launch, we're not the right fit. If you want a team that's in it with you — we are.</p>
+        </div>
+        <div class="about-right">
+          <div class="about-values">
+            <div class="value-item">
+              <div class="value-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="value-title">Demo Before Spec</div>
+                <div class="value-text">You see a working prototype before we lock in requirements. No surprises at the end.</div>
+              </div>
+            </div>
+            <div class="value-item">
+              <div class="value-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                </svg>
+              </div>
+              <div>
+                <div class="value-title">Performance by Default</div>
+                <div class="value-text">Fast load times and clean code aren't extras — they're the baseline for everything we ship.</div>
+              </div>
+            </div>
+            <div class="value-item">
+              <div class="value-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/>
+                </svg>
+              </div>
+              <div>
+                <div class="value-title">Long-Term Thinking</div>
+                <div class="value-text">We build for where you're going, not just where you are. Sites that scale as you grow.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-wrap">
+      <div class="contact-inner">
+        <div class="contact-info">
+          <div class="section-tag">Contact</div>
+          <h2 class="section-title reveal">Let's build<br />something real.</h2>
+          <p class="section-sub reveal" style="margin-top:16px;">Tell us about your project. We'll respond within 24 hours with thoughts — not a sales pitch.</p>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="contact-detail-text">forgedlabsdevelopment@gmail.com</div>
+          </div>
+          <div class="contact-detail" style="margin-top:0;">
+            <div class="contact-detail-icon">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="contact-detail-text">Washington, DC (Remote-Friendly)</div>
+          </div>
+        </div>
+        <div class="contact-form-wrap reveal">
+          <div id="form-success" style="display:none; text-align:center; padding: 48px 24px;">
+            <div style="color:var(--blue); font-size: 40px; margin-bottom: 16px;">✓</div>
+            <div style="font-size:18px; font-weight:600; margin-bottom:10px;">Message received.</div>
+            <div style="font-size:14px; color:var(--grey);">We'll get back to you within 24 hours.</div>
+          </div>
+          <div id="form-error" style="display:none; background: rgba(200,40,40,0.08); border: 1px solid rgba(200,40,40,0.3); padding: 14px 18px; margin-bottom: 20px;">
+            <div style="font-size:13px; color:#e05555;">Something went wrong — please try again or email us directly at forgedlabsdevelopment@gmail.com</div>
+          </div>
+          <form id="contact-form">
+            <div class="form-row">
+              <label class="form-label">Your Name</label>
+              <input class="form-input" id="f-name" type="text" placeholder="Jane Smith" required />
+            </div>
+            <div class="form-row">
+              <label class="form-label">Email</label>
+              <input class="form-input" id="f-email" type="email" placeholder="jane@company.com" required />
+            </div>
+            <div class="form-row">
+              <label class="form-label">Project Type</label>
+              <input class="form-input" id="f-project" type="text" placeholder="New website, redesign, branding…" />
+            </div>
+            <div class="form-row">
+              <label class="form-label">Tell Us More</label>
+              <textarea class="form-textarea" id="f-message" placeholder="What are you building? Who is it for? Any timeline or budget in mind?"></textarea>
+            </div>
+            <button class="form-submit" id="form-btn" type="submit">Send Message →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">FORGEDLABS<span>DEV</span> · Washington, DC</div>
+  <ul class="footer-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="footer-copy">© 2025 ForgedLabsDev. All rights reserved.</div>
+</footer>
+
+<script>
+  /* ── ANIMATED GRID BACKGROUND ── */
+  (function() {
+    const canvas = document.getElementById('grid-canvas');
+    const ctx = canvas.getContext('2d');
+    let W, H, cols, rows;
+    const CELL = 60;
+    const dots = [];
+
+    function resize() {
+      W = canvas.width  = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+      cols = Math.ceil(W / CELL) + 1;
+      rows = Math.ceil(H / CELL) + 1;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    // Floating particles
+    for (let i = 0; i < 28; i++) {
+      dots.push({
+        x: Math.random() * 1400,
+        y: Math.random() * 900,
+        r: Math.random() * 1.5 + 0.4,
+        vx: (Math.random() - 0.5) * 0.18,
+        vy: (Math.random() - 0.5) * 0.18,
+        a: Math.random() * 0.5 + 0.2
+      });
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+
+      // Grid lines
+      ctx.strokeStyle = 'rgba(45,125,247,0.07)';
+      ctx.lineWidth = 1;
+      for (let c = 0; c < cols; c++) {
+        ctx.beginPath();
+        ctx.moveTo(c * CELL, 0);
+        ctx.lineTo(c * CELL, H);
+        ctx.stroke();
+      }
+      for (let r = 0; r < rows; r++) {
+        ctx.beginPath();
+        ctx.moveTo(0, r * CELL);
+        ctx.lineTo(W, r * CELL);
+        ctx.stroke();
+      }
+
+      // Intersection dots
+      ctx.fillStyle = 'rgba(45,125,247,0.12)';
+      for (let c = 0; c < cols; c++) {
+        for (let r = 0; r < rows; r++) {
+          ctx.beginPath();
+          ctx.arc(c * CELL, r * CELL, 1.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Floating particles
+      dots.forEach(d => {
+        d.x += d.vx;
+        d.y += d.vy;
+        if (d.x < 0) d.x = W;
+        if (d.x > W) d.x = 0;
+        if (d.y < 0) d.y = H;
+        if (d.y > H) d.y = 0;
+
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(45,125,247,${d.a})`;
+        ctx.fill();
+      });
+
+      requestAnimationFrame(draw);
+    }
+    draw();
+  })();
+
+  /* ── SCROLL REVEAL ── */
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  /* ── CONTACT FORM → GOOGLE SHEETS ── */
+  // STEP: Replace the URL below with your deployed Google Apps Script URL
+  const SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE';
+
+  document.getElementById('contact-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const btn = document.getElementById('form-btn');
+    const errorBox = document.getElementById('form-error');
+    const successBox = document.getElementById('form-success');
+    const form = document.getElementById('contact-form');
+
+    // Loading state
+    btn.textContent = 'Sending…';
+    btn.disabled = true;
+    btn.style.opacity = '0.7';
+    errorBox.style.display = 'none';
+
+    const payload = {
+      name:    document.getElementById('f-name').value.trim(),
+      email:   document.getElementById('f-email').value.trim(),
+      project: document.getElementById('f-project').value.trim(),
+      message: document.getElementById('f-message').value.trim(),
+      date:    new Date().toLocaleString('en-US', { timeZone: 'America/New_York' })
+    };
+
+    try {
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      // no-cors means we can't read the response — assume success
+      form.style.display = 'none';
+      successBox.style.display = 'block';
+
+    } catch (err) {
+      errorBox.style.display = 'block';
+      btn.textContent = 'Send Message →';
+      btn.disabled = false;
+      btn.style.opacity = '1';
+    }
+  });
+
+  /* ── NAV ACTIVE HIGHLIGHT ── */
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current
+        ? 'var(--white)' : '';
+    });
+  }, { passive: true });
+</script>
+
+</body>
+</html>
