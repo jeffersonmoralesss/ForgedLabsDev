@@ -328,7 +328,7 @@
   }
   .work-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(520px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
     gap: 2px;
   }
   .project-card {
@@ -470,6 +470,33 @@
     background: linear-gradient(to right, transparent, #2d7df7, transparent);
     margin: 12px auto 0;
     border-radius: 2px;
+  }
+  /* CAP Food Pantry */
+  .pp-cap {
+    background: linear-gradient(135deg, #040d0a 0%, #07181a 50%, #041014 100%);
+  }
+  .pp-cap-inner { text-align: center; }
+  .cap-icon {
+    width: 44px; height: 44px;
+    margin: 0 auto 14px;
+    color: #34d399;
+    opacity: 0.7;
+  }
+  .cap-icon svg { width: 44px; height: 44px; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .pp-cap-name {
+    color: #34d399;
+    font-size: 46px;
+    font-weight: 700;
+    font-family: var(--mono);
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .pp-cap-sub {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: #666;
+    text-transform: uppercase;
+    margin-top: 10px;
   }
   .pp-tagline { font-size: 11px; letter-spacing: 0.18em; color: #888; text-transform: uppercase; margin-top: 8px; }
   /* scanning line effect on placeholder */
@@ -802,7 +829,7 @@
     </div>
       <div class="hero-stats">
         <div>
-          <div class="stat-num">02<span>+</span></div>
+          <div class="stat-num">03<span>+</span></div>
           <div class="stat-label">Sites Live & Deployed</div>
         </div>
         <div>
@@ -875,7 +902,7 @@
           <div class="section-tag">Selected Work</div>
           <h2 class="section-title reveal">Built and live.</h2>
         </div>
-        <p class="section-sub reveal" style="margin-bottom:0;">Two live sites, two different industries — same obsessive standard of craft.</p>
+        <p class="section-sub reveal" style="margin-bottom:0;">Three live sites, three different industries — same obsessive standard of craft.</p>
       </div>
       <div class="work-grid reveal">
 
@@ -929,6 +956,32 @@
           </a>
         </div>
 
+        <!-- Project 3: CAP Food Pantry -->
+        <div class="project-card">
+          <div class="project-placeholder pp-cap">
+            <div class="scan-line" style="animation-delay:-3s"></div>
+            <div class="corner-mark tl"></div>
+            <div class="corner-mark tr"></div>
+            <div class="corner-mark bl"></div>
+            <div class="corner-mark br"></div>
+            <div class="pp-cap-inner">
+              <div class="cap-icon">
+                <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </div>
+              <div class="pp-cap-name">CAP</div>
+              <div class="pp-cap-sub">Food Pantry · Odenton, MD</div>
+            </div>
+          </div>
+          <div class="project-overlay">
+            <div class="project-tag">Nonprofit · Community</div>
+            <div class="project-name">CAP Food Pantry</div>
+            <div class="project-desc">A clear, welcoming site for the Christian Assistance Program food pantry — hours, how to get food, and donate and volunteer paths, with an English/Español option.</div>
+          </div>
+          <a href="https://capfoodpantry.org/" target="_blank" class="project-link">
+            <svg viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+
       </div>
     </div>
   </section>
@@ -971,7 +1024,7 @@
       <div class="about-grid reveal">
         <div class="about-body">
           <p>We're a <strong>Washington, DC-based web design and development studio</strong> built for brands that want more than a template and a theme. ForgedLabsDev was founded on the belief that a great website isn't just a digital brochure — it's an engineered product.</p>
-          <p>We've built and shipped sites for <strong>auto repair shops, painting contractors, and restaurants</strong> across the DC area and beyond. Every project starts with a working demo before we finalize a single spec, so clients see and feel the vision before committing to it.</p>
+          <p>We've built and shipped sites for <strong>auto repair shops, painting contractors, and community nonprofits</strong> across the DC area and beyond. Every project starts with a working demo before we finalize a single spec, so clients see and feel the vision before committing to it.</p>
           <p>We keep our client list <strong>deliberately small</strong> so every engagement gets our full attention. If you're looking for an agency that disappears after launch, we're not the right fit. If you want a team that's in it with you — we are.</p>
         </div>
         <div class="about-right">
@@ -1174,7 +1227,6 @@
   revealEls.forEach(el => observer.observe(el));
 
   /* ── CONTACT FORM → GOOGLE SHEETS ── */
-  // STEP: Replace the URL below with your deployed Google Apps Script URL
   const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwVRnEpQl-wZTy5K0TEg0ynLwgSKpQBMrXj09mb6vcIWihe2F7uHy-qzs6cVbp-ReUu_g/exec';
 
   document.getElementById('contact-form').addEventListener('submit', async function(e) {
